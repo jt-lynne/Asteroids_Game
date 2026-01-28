@@ -28,6 +28,9 @@ def main():
         # filling the screen black (obviously)    
         screen.fill("black")
 
+        # updating twisty-turns
+        player.update(dt)
+
         # re-rendering the player on screen each frame
         player.draw(screen)
 
