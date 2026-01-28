@@ -62,7 +62,7 @@ def main():
                 if shot.collides_with(asteroid):
                     log_event("asteroid_shot")
                     shot.kill()
-                    asteroid.kill()
+                    asteroid.split()
 
 
         # re-rendering the drawable objects (i.e. player) on screen each frame
