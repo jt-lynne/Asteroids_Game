@@ -14,6 +14,13 @@ def main():
     game_clock = pygame.time.Clock()
     dt = 0
 
+    # creating new groups to hold updatable/drawable objects
+    updatable = pygame.sprite.Group()
+    drawable = pygame.sprite.Group()
+
+    Player.containers = (updatable, drawable)
+
+    # create player instance, starting at middle of screen
     player = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
 
     # infinite loop
@@ -28,11 +35,12 @@ def main():
         # filling the screen black (obviously)    
         screen.fill("black")
 
-        # updating twisty-turns
-        player.update(dt)
+        # updating the updatable objects
+        updatable.update(dt)
 
-        # re-rendering the player on screen each frame
-        player.draw(screen)
+        # re-rendering the drawable objects (i.e. player) on screen each frame
+        for obj in drawable:
+            obj.draw(screen)
 
         # flip = final reveal of anyting drawn beforehand
         pygame.display.flip()
