@@ -56,6 +56,14 @@ def main():
                 print("Game Over!")
                 sys.exit()
 
+        # Checking for asteroid collision with shots, if so, poof!
+        for asteroid in asteroids:
+            for shot in shots:
+                if shot.collides_with(asteroid):
+                    log_event("asteroid_shot")
+                    shot.kill()
+                    asteroid.kill()
+
 
         # re-rendering the drawable objects (i.e. player) on screen each frame
         for obj in drawable:
