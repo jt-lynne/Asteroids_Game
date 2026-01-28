@@ -11,3 +11,6 @@ wheels/
 
 # Logging game state
 game_state.jsonl
+
+# Logging game events (i.e. collision)
+game_events.jsonl
